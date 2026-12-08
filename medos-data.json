@@ -1,10 +1,10 @@
 {
   "schema": "medos-github-v1",
-  "savedAt": "2026-12-08T10:37:59.867Z",
+  "savedAt": "2026-12-08T10:38:12.862Z",
   "stats": {
     "subjects": 2,
     "modules": 2,
-    "transes": 3,
+    "transes": 4,
     "learnings": 0,
     "grades": 0,
     "calibrations": 0,
@@ -140,7 +140,40 @@
             "name": "ENT",
             "examDate": "2027-01-20",
             "archived": false,
-            "transes": []
+            "transes": [
+              {
+                "id": "tr-1796726287463-v6bb",
+                "title": "ENT 1: HEARING LOSS",
+                "examTag": "Shift 1",
+                "yield": "High",
+                "confidence": "Red",
+                "lastReviewed": "",
+                "checklist": [
+                  {
+                    "id": "chk-0-1796726287463",
+                    "label": "1st Pass (Read & Highlight)",
+                    "done": false
+                  },
+                  {
+                    "id": "chk-1-1796726287463",
+                    "label": "2nd Pass (Active Recall / Flashcards)",
+                    "done": false
+                  },
+                  {
+                    "id": "chk-2-1796726287463",
+                    "label": "Samplex / Practice Qs",
+                    "done": false
+                  },
+                  {
+                    "id": "chk-3-1796726287463",
+                    "label": "Final Pre-Exam Polish",
+                    "done": false
+                  }
+                ],
+                "links": [],
+                "notes": []
+              }
+            ]
           }
         ]
       }
