@@ -1,9 +1,9 @@
 {
   "schema": "medos-github-v1",
-  "savedAt": "2026-12-08T10:34:01.003Z",
+  "savedAt": "2026-12-08T10:37:59.867Z",
   "stats": {
     "subjects": 2,
-    "modules": 1,
+    "modules": 2,
     "transes": 3,
     "learnings": 0,
     "grades": 0,
@@ -134,7 +134,15 @@
       {
         "id": "ss-1796726036418",
         "name": "ENT",
-        "modules": []
+        "modules": [
+          {
+            "id": "mod-1796726275157",
+            "name": "ENT",
+            "examDate": "2027-01-20",
+            "archived": false,
+            "transes": []
+          }
+        ]
       }
     ],
     "learnings": [],
