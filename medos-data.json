@@ -1,9 +1,9 @@
 {
   "schema": "medos-github-v1",
-  "savedAt": "2026-12-08T07:03:29.877Z",
+  "savedAt": "2026-12-08T07:03:52.998Z",
   "stats": {
     "subjects": 1,
-    "modules": 0,
+    "modules": 1,
     "transes": 0,
     "learnings": 0,
     "grades": 0,
@@ -24,7 +24,15 @@
       {
         "id": "ss-1796713405267",
         "name": "Pediatrics",
-        "modules": []
+        "modules": [
+          {
+            "id": "mod-1796713428363",
+            "name": "Caridiology",
+            "examDate": "2027-01-20",
+            "archived": false,
+            "transes": []
+          }
+        ]
       }
     ],
     "learnings": [],
