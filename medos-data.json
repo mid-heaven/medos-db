@@ -1,10 +1,10 @@
 {
   "schema": "medos-github-v1",
-  "savedAt": "2026-12-08T07:04:11.405Z",
+  "savedAt": "2026-12-08T07:04:16.435Z",
   "stats": {
     "subjects": 1,
     "modules": 1,
-    "transes": 2,
+    "transes": 3,
     "learnings": 0,
     "grades": 0,
     "calibrations": 0,
@@ -88,6 +88,38 @@
                   },
                   {
                     "id": "chk-3-1796713446370",
+                    "label": "Final Pre-Exam Polish",
+                    "done": false
+                  }
+                ],
+                "links": [],
+                "notes": []
+              },
+              {
+                "id": "tr-1796713451777-fgny",
+                "title": "ACQUIRED HEART DISEASE",
+                "examTag": "Shift 1",
+                "yield": "High",
+                "confidence": "Red",
+                "lastReviewed": "",
+                "checklist": [
+                  {
+                    "id": "chk-0-1796713451777",
+                    "label": "1st Pass (Read & Highlight)",
+                    "done": false
+                  },
+                  {
+                    "id": "chk-1-1796713451777",
+                    "label": "2nd Pass (Active Recall / Flashcards)",
+                    "done": false
+                  },
+                  {
+                    "id": "chk-2-1796713451777",
+                    "label": "Samplex / Practice Qs",
+                    "done": false
+                  },
+                  {
+                    "id": "chk-3-1796713451777",
                     "label": "Final Pre-Exam Polish",
                     "done": false
                   }
