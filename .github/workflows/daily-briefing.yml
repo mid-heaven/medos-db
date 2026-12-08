@@ -1,0 +1,731 @@
+# ==============================================================================
+
+# MedOS — Automated Daily HTML Email Briefing (GitHub Actions)
+
+# ==============================================================================
+
+# WHERE TO PUT THIS FILE:
+
+#   In your private data repo (e.g., medos-db), create a new file at:
+
+#   .github/workflows/daily-briefing.yml
+
+#   Paste EVERYTHING in this file as-is and commit.
+
+#
+
+# REQUIRED REPOSITORY SECRETS (Settings -> Secrets and variables -> Actions):
+
+#   1. GMAIL_USER          -> Your Gmail address (e.g., you@gmail.com)
+
+#   2. GMAIL_APP_PASSWORD  -> Your 16-character Google App Password
+
+# ==============================================================================
+
+
+
+name: MedOS Daily Email Briefing
+
+
+
+on:
+
+  schedule:
+
+    # Runs daily at 22:00 UTC = 6:00 AM Philippine Time (UTC+8)
+
+    - cron: '0 22 * * *'
+
+  # Lets you tap "Run workflow" anytime in the Actions tab to test immediately
+
+  workflow_dispatch:
+
+
+
+jobs:
+
+  send-briefing:
+
+    runs-on: ubuntu-latest
+
+    steps:
+
+      - name: Checkout MedOS Repository
+
+        uses: actions/checkout@v4
+
+
+
+      - name: Setup Node.js
+
+        uses: actions/setup-node@v4
+
+        with:
+
+          node-version: '20'
+
+
+
+      - name: Install Mailer Dependency
+
+        run: |
+
+          mkdir -p /tmp/medos-mailer
+
+          npm --prefix /tmp/medos-mailer install --no-save nodemailer
+
+
+
+      - name: Build & Send MedOS HTML Daily Briefing
+
+        env:
+
+          GMAIL_USER: ${{ secrets.GMAIL_USER }}
+
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+
+          DATA_FILE: 'medos-data.json'
+
+          TIMEZONE: 'Asia/Manila'
+
+        run: |
+
+          cat << 'SCRIPT_EOF' > /tmp/medos-mailer/send.cjs
+
+          const fs = require('fs');
+
+          const path = require('path');
+
+          const nodemailer = require('nodemailer');
+
+
+
+          async function main() {
+
+            const user = (process.env.GMAIL_USER || '').trim();
+
+            // Strip accidental spaces Google shows in 16-char App Passwords
+
+            const pass = (process.env.GMAIL_APP_PASSWORD || '').replace(/\s+/g, '');
+
+            const dataFile = process.env.DATA_FILE || 'medos-data.json';
+
+            const TZ = process.env.TIMEZONE || 'Asia/Manila';
+
+
+
+            if (!user || !pass) {
+
+              console.error('Missing GMAIL_USER or GMAIL_APP_PASSWORD in GitHub Repository Secrets.');
+
+              process.exit(1);
+
+            }
+
+
+
+            const fullPath = path.resolve(process.cwd(), dataFile);
+
+            if (!fs.existsSync(fullPath)) {
+
+              console.log(`No ${dataFile} found yet. Push from MedOS once, then re-run.`);
+
+              process.exit(0);
+
+            }
+
+
+
+            const raw = JSON.parse(fs.readFileSync(fullPath, 'utf8'));
+
+            const d = (raw && raw.data && typeof raw.data === 'object') ? raw.data : raw;
+
+
+
+            const studySubjects     = Array.isArray(d.studySubjects)     ? d.studySubjects     : [];
+
+            const learnings         = Array.isArray(d.learnings)         ? d.learnings         : [];
+
+            const deadlinesAll      = Array.isArray(d.deadlines)         ? d.deadlines         : [];
+
+            const attendanceRecords = Array.isArray(d.attendanceRecords) ? d.attendanceRecords : [];
+
+            const makeupDuties      = Array.isArray(d.makeupDuties)      ? d.makeupDuties      : [];
+
+            const rotations         = Array.isArray(d.rotations)         ? d.rotations         : [];
+
+            const shiftStatus       = d.shiftStatus || 'PRE';
+
+            const activeRot         = rotations.find(r => r.id === d.activeRotationId) || rotations[0] || null;
+
+
+
+            const now = new Date();
+
+            const todayISO = new Intl.DateTimeFormat('en-CA', {
+
+              timeZone: TZ, year: 'numeric', month: '2-digit', day: '2-digit'
+
+            }).format(now);
+
+
+
+            const todayPretty = new Intl.DateTimeFormat('en-US', {
+
+              timeZone: TZ, weekday: 'long', month: 'short', day: 'numeric', year: 'numeric'
+
+            }).format(now);
+
+
+
+            function esc(v) {
+
+              return String(v == null ? '' : v)
+
+                .replace(/&/g, '&amp;')
+
+                .replace(/</g, '&lt;')
+
+                .replace(/>/g, '&gt;')
+
+                .replace(/"/g, '&quot;');
+
+            }
+
+
+
+            function daysUntil(dateStr) {
+
+              if (!dateStr || !/^\d{4}-\d{2}-\d{2}/.test(String(dateStr))) return null;
+
+              const norm = String(dateStr).slice(0, 10);
+
+              const d1 = new Date(todayISO + 'T00:00:00Z');
+
+              const d2 = new Date(norm + 'T00:00:00Z');
+
+              return Math.round((d2.getTime() - d1.getTime()) / 86400000);
+
+            }
+
+
+
+            function getTransPct(t) {
+
+              const list = Array.isArray(t.checklist) ? t.checklist : [];
+
+              if (!list.length) return 0;
+
+              return Math.round((list.filter(c => c.done).length / list.length) * 100);
+
+            }
+
+
+
+            // 1. Active Modules & Exam-Anchored Pacing
+
+            const activeModules = [];
+
+            studySubjects.forEach(sub => {
+
+              (sub.modules || []).forEach(mod => {
+
+                if (!mod.archived) activeModules.push({ sub, mod });
+
+              });
+
+            });
+
+
+
+            activeModules.sort((a, b) => {
+
+              const da = daysUntil(a.mod.examDate);
+
+              const db = daysUntil(b.mod.examDate);
+
+              return (da === null ? 9999 : da) - (db === null ? 9999 : db);
+
+            });
+
+
+
+            const weakTranses = [];
+
+            const pacingRows = activeModules.map(({ sub, mod }) => {
+
+              const transes = Array.isArray(mod.transes) ? mod.transes : [];
+
+              const total = transes.length;
+
+              const untouched = transes.filter(t => getTransPct(t) === 0).length;
+
+              const checklistPct = total ? Math.round(transes.reduce((acc, t) => acc + getTransPct(t), 0) / total) : 0;
+
+              const green = transes.filter(t => t.confidence === 'Green').length;
+
+              const amber = transes.filter(t => t.confidence === 'Amber').length;
+
+              const confScore = total ? ((green * 100) + (amber * 50)) / total : 0;
+
+              const readiness = total ? Math.round((checklistPct * 0.6) + (confScore * 0.4)) : 0;
+
+              const days = daysUntil(mod.examDate);
+
+
+
+              let phase = 'UNSCHEDULED', badgeBg = '#52525b', phaseRank = 3;
+
+              if (days !== null) {
+
+                if (days < 0)       { phase = 'PAST EXAM'; badgeBg = '#52525b'; phaseRank = 3; }
+
+                else if (days <= 3) { phase = `FINAL SPRINT (${days}d)`; badgeBg = '#e11d48'; phaseRank = 0; }
+
+                else if (days <= 10){ phase = `CONSOLIDATION (${days}d)`; badgeBg = '#d97706'; phaseRank = 1; }
+
+                else                { phase = `COVERAGE (${days}d)`; badgeBg = '#0284c7'; phaseRank = 2; }
+
+              }
+
+
+
+              const burn = !total ? '0 transes'
+
+                : (days !== null && days > 0)
+
+                  ? (untouched > 0 ? `${(untouched / days).toFixed(2)} transes/day` : 'All started')
+
+                  : `${untouched} untouched`;
+
+
+
+              transes.forEach(t => {
+
+                if (t.confidence === 'Red' || t.confidence === 'Amber') {
+
+                  const yieldRank = t.yield === 'High' ? 0 : t.yield === 'Medium' ? 1 : 2;
+
+                  const confRank = t.confidence === 'Red' ? 0 : 1;
+
+                  weakTranses.push({
+
+                    subName: sub.name,
+
+                    modName: mod.name,
+
+                    title: t.title,
+
+                    yield: t.yield || 'Medium',
+
+                    confidence: t.confidence,
+
+                    pct: getTransPct(t),
+
+                    sortKey: phaseRank * 100 + confRank * 10 + yieldRank
+
+                  });
+
+                }
+
+              });
+
+
+
+              return `
+
+                <tr>
+
+                  <td style="padding:11px 12px;border-bottom:1px solid #e4e4e7;">
+
+                    <div style="font-weight:700;color:#18181b;font-size:13px;">${esc(sub.name)} — ${esc(mod.name)}</div>
+
+                    <div style="font-size:11px;color:#71717a;margin-top:3px;font-family:monospace;">
+
+                      Exam: ${esc(mod.examDate || 'TBD')} &bull; Burn: ${esc(burn)} &bull; Readiness: <strong style="color:#0284c7;">${readiness}%</strong>
+
+                    </div>
+
+                  </td>
+
+                  <td style="padding:11px 12px;border-bottom:1px solid #e4e4e7;text-align:right;vertical-align:middle;white-space:nowrap;">
+
+                    <span style="display:inline-block;padding:4px 9px;border-radius:999px;font-size:10px;font-weight:700;color:#ffffff;background:${badgeBg};font-family:monospace;">${phase}</span>
+
+                  </td>
+
+                </tr>`;
+
+            }).join('');
+
+
+
+            weakTranses.sort((a, b) => a.sortKey - b.sortKey);
+
+
+
+            const queueRows = weakTranses.slice(0, 6).map(t => {
+
+              const col = t.confidence === 'Red' ? '#e11d48' : '#d97706';
+
+              return `
+
+                <tr>
+
+                  <td style="padding:9px 12px;border-bottom:1px solid #f4f4f5;font-size:12px;color:#18181b;">
+
+                    <strong>${esc(t.title)}</strong><br>
+
+                    <span style="color:#71717a;font-size:11px;">${esc(t.subName)} &rsaquo; ${esc(t.modName)} &bull; ${esc(t.yield)} Yield</span>
+
+                  </td>
+
+                  <td style="padding:9px 12px;border-bottom:1px solid #f4f4f5;text-align:right;font-family:monospace;font-size:12px;white-space:nowrap;">
+
+                    <span style="color:${col};font-weight:700;">${esc(t.confidence)}</span> (${t.pct}%)
+
+                  </td>
+
+                </tr>`;
+
+            }).join('');
+
+
+
+            // 2. Deadlines & Events
+
+            const pendingDeadlines = deadlinesAll
+
+              .filter(dl => !dl.done && dl.status !== 'Done')
+
+              .sort((a, b) => {
+
+                const da = daysUntil(a.date);
+
+                const db = daysUntil(b.date);
+
+                return (da === null ? 9999 : da) - (db === null ? 9999 : db);
+
+              });
+
+
+
+            const deadlineCards = pendingDeadlines.slice(0, 7).map(dl => {
+
+              const left = daysUntil(dl.date);
+
+              const badge = left === null ? 'TBD'
+
+                : left < 0 ? `${Math.abs(left)}d OVERDUE`
+
+                : left === 0 ? 'DUE TODAY'
+
+                : `${left}d LEFT`;
+
+              const bCol = left !== null && left <= 3 ? '#e11d48' : left !== null && left <= 7 ? '#d97706' : '#0284c7';
+
+              const meta = [dl.date, dl.time || '', dl.subject || '', dl.status || 'To Do'].filter(Boolean).join(' • ');
+
+              return `
+
+                <div style="padding:10px 12px;border-bottom:1px solid #f4f4f5;">
+
+                  <table width="100%" cellpadding="0" cellspacing="0">
+
+                    <tr>
+
+                      <td style="font-size:12px;color:#18181b;">
+
+                        <strong style="font-family:monospace;color:#52525b;">[${esc(dl.category || 'Event')}]</strong>
+
+                        <strong>${esc(dl.title)}</strong>
+
+                      </td>
+
+                      <td style="text-align:right;font-family:monospace;font-size:10px;font-weight:700;color:${bCol};white-space:nowrap;">${badge}</td>
+
+                    </tr>
+
+                  </table>
+
+                  <div style="font-size:10px;color:#71717a;margin-top:3px;font-family:monospace;">${esc(meta)}</div>
+
+                  ${dl.description ? `<div style="font-size:11px;color:#3f3f46;margin-top:5px;line-height:1.45;background:#fafafa;padding:6px 8px;border-radius:4px;border:1px solid #f4f4f5;">${esc(dl.description)}</div>` : ''}
+
+                  ${dl.link ? `<div style="font-size:10px;margin-top:4px;font-family:monospace;"><a href="${esc(dl.link)}" style="color:#0284c7;text-decoration:none;">Open Reference Link &rarr;</a></div>` : ''}
+
+                </div>`;
+
+            }).join('');
+
+
+
+            // 3. Attendance & Makeup Clearance Warnings (Only shown if action needed)
+
+            const cutoffWarnings = attendanceRecords.filter(r => {
+
+              const total = Math.max(0.5, Number(r.total) || 1);
+
+              const maxAllowed = (total * (Number(r.cutoffPct) || 20)) / 100;
+
+              return maxAllowed > 0 && (Number(r.absent) || 0) / maxAllowed >= 0.9;
+
+            });
+
+            const pendingMakeups = makeupDuties.filter(m => (m.status || 'Pending') !== 'Cleared');
+
+
+
+            let clearanceAlertHtml = '';
+
+            if (cutoffWarnings.length || pendingMakeups.length) {
+
+              const items = [];
+
+              cutoffWarnings.forEach(r => items.push(`<li><strong>Absence Warning:</strong> ${esc(r.name)} (${r.absent} ${esc(r.unit || 'Days')} absent / Max ${r.cutoffPct}%)</li>`));
+
+              pendingMakeups.slice(0, 4).forEach(m => items.push(`<li><strong>Makeup Duty (${esc(m.status || 'Pending')}):</strong> ${esc(m.rotation)} — ${esc(m.requirement)}${m.scheduledDate ? ' on ' + esc(m.scheduledDate) : ' (Unscheduled)'}</li>`));
+
+              clearanceAlertHtml = `
+
+                <div style="background:#fff1f2;border:1px solid #fecdd3;border-left:4px solid #e11d48;border-radius:8px;padding:12px 14px;margin-bottom:20px;">
+
+                  <div style="font-family:monospace;font-size:11px;font-weight:700;color:#be123c;text-transform:uppercase;margin-bottom:6px;">Clearance &amp; Attendance Alert</div>
+
+                  <ul style="margin:0;padding-left:18px;font-size:12px;color:#881337;line-height:1.5;">${items.join('')}</ul>
+
+                </div>`;
+
+            }
+
+
+
+            // 4. Confusions & Pinned High-Yield Pearls
+
+            const confusions = learnings.filter(l => l.tag === 'Confusion' && !l.resolved);
+
+            const pinnedPearls = learnings.filter(l => l.pinned);
+
+            const seenIds = new Set();
+
+            const highlightNotes = [];
+
+            [...confusions.slice(0, 3), ...pinnedPearls.slice(0, 4)].forEach(n => {
+
+              if (!seenIds.has(n.id)) { seenIds.add(n.id); highlightNotes.push(n); }
+
+            });
+
+
+
+            const pearlsHtml = highlightNotes.slice(0, 5).map(l => {
+
+              const isConf = l.tag === 'Confusion';
+
+              const accent = isConf ? '#d97706' : '#059669';
+
+              return `
+
+                <div style="background:#f8fafc;border:1px solid #e4e4e7;border-left:3px solid ${accent};padding:10px 12px;margin-bottom:8px;border-radius:6px;">
+
+                  <div style="font-family:monospace;font-size:10px;font-weight:700;text-transform:uppercase;color:${accent};">
+
+                    ${esc(l.tag || 'Pearl')} &bull; ${esc(l.subject || 'General')}${l.breadcrumb ? ' (' + esc(l.breadcrumb) + ')' : ''}
+
+                  </div>
+
+                  <div style="font-size:12px;color:#18181b;margin-top:4px;line-height:1.45;white-space:pre-wrap;">${esc(l.body)}</div>
+
+                </div>`;
+
+            }).join('');
+
+
+
+            const rotSubtitle = activeRot
+
+              ? ` &bull; ${esc(activeRot.name)} (${esc(shiftStatus)})`
+
+              : ` &bull; Shift: ${esc(shiftStatus)}`;
+
+
+
+            const htmlBody = `
+
+              <div style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;background:#f4f4f5;padding:24px 10px;margin:0;">
+
+                <div style="max-width:620px;margin:0 auto;background:#ffffff;border-radius:12px;overflow:hidden;border:1px solid #e4e4e7;">
+
+                  <!-- Dark Header -->
+
+                  <div style="background:#09090b;padding:22px 24px;color:#ffffff;">
+
+                    <div style="font-family:monospace;font-size:10px;color:#22d3ee;letter-spacing:1.2px;text-transform:uppercase;">MED.OS // DAILY CLINICAL &amp; STUDY BRIEFING</div>
+
+                    <h1 style="margin:6px 0 0;font-size:20px;font-weight:700;color:#ffffff;">Morning Action Plan</h1>
+
+                    <div style="font-size:12px;color:#a1a1aa;margin-top:4px;">${esc(todayPretty)}${rotSubtitle}</div>
+
+                  </div>
+
+
+
+                  <div style="padding:20px 22px;">
+
+                    <!-- 4-Stat Executive Strip -->
+
+                    <table width="100%" cellpadding="0" cellspacing="0" style="margin-bottom:20px;background:#fafafa;border:1px solid #e4e4e7;border-radius:8px;border-collapse:separate;">
+
+                      <tr>
+
+                        <td style="padding:12px 6px;text-align:center;border-right:1px solid #e4e4e7;width:25%;">
+
+                          <div style="font-family:monospace;font-size:9px;color:#71717a;text-transform:uppercase;">Modules</div>
+
+                          <div style="font-family:monospace;font-size:18px;font-weight:700;color:#09090b;margin-top:2px;">${activeModules.length}</div>
+
+                        </td>
+
+                        <td style="padding:12px 6px;text-align:center;border-right:1px solid #e4e4e7;width:25%;">
+
+                          <div style="font-family:monospace;font-size:9px;color:#71717a;text-transform:uppercase;">Focus</div>
+
+                          <div style="font-family:monospace;font-size:18px;font-weight:700;color:#d97706;margin-top:2px;">${weakTranses.length}</div>
+
+                        </td>
+
+                        <td style="padding:12px 6px;text-align:center;border-right:1px solid #e4e4e7;width:25%;">
+
+                          <div style="font-family:monospace;font-size:9px;color:#71717a;text-transform:uppercase;">Confusions</div>
+
+                          <div style="font-family:monospace;font-size:18px;font-weight:700;color:#e11d48;margin-top:2px;">${confusions.length}</div>
+
+                        </td>
+
+                        <td style="padding:12px 6px;text-align:center;width:25%;">
+
+                          <div style="font-family:monospace;font-size:9px;color:#71717a;text-transform:uppercase;">Deadlines</div>
+
+                          <div style="font-family:monospace;font-size:18px;font-weight:700;color:#0284c7;margin-top:2px;">${pendingDeadlines.length}</div>
+
+                        </td>
+
+                      </tr>
+
+                    </table>
+
+
+
+                    ${clearanceAlertHtml}
+
+
+
+                    <!-- 1. Exam-Anchored Pacing -->
+
+                    <h2 style="font-family:monospace;font-size:11px;text-transform:uppercase;letter-spacing:0.8px;color:#0284c7;margin:0 0 8px;">1. Exam-Anchored Pacing</h2>
+
+                    <table width="100%" cellpadding="0" cellspacing="0" style="border:1px solid #e4e4e7;border-radius:8px;margin-bottom:20px;border-collapse:collapse;">
+
+                      ${pacingRows || '<tr><td style="padding:12px;color:#71717a;font-size:12px;">No active study modules logged yet.</td></tr>'}
+
+                    </table>
+
+
+
+                    <!-- 2. Priority Review Queue -->
+
+                    <h2 style="font-family:monospace;font-size:11px;text-transform:uppercase;letter-spacing:0.8px;color:#d97706;margin:0 0 8px;">2. Priority Review Queue (Red / Amber)</h2>
+
+                    <table width="100%" cellpadding="0" cellspacing="0" style="border:1px solid #e4e4e7;border-radius:8px;margin-bottom:20px;border-collapse:collapse;">
+
+                      ${queueRows || '<tr><td style="padding:12px;color:#71717a;font-size:12px;">All clear — no Red or Amber transes queued.</td></tr>'}
+
+                    </table>
+
+
+
+                    <!-- 3. Upcoming Deadlines -->
+
+                    <h2 style="font-family:monospace;font-size:11px;text-transform:uppercase;letter-spacing:0.8px;color:#e11d48;margin:0 0 8px;">3. Upcoming Deadlines &amp; Events (${pendingDeadlines.length})</h2>
+
+                    <div style="border:1px solid #e4e4e7;border-radius:8px;margin-bottom:20px;overflow:hidden;">
+
+                      ${deadlineCards || '<div style="padding:12px;font-size:12px;color:#71717a;">No pending deadlines.</div>'}
+
+                    </div>
+
+
+
+                    <!-- 4. Confusions & Pearls -->
+
+                    <h2 style="font-family:monospace;font-size:11px;text-transform:uppercase;letter-spacing:0.8px;color:#059669;margin:0 0 8px;">4. Unresolved Confusions &amp; High-Yield Pearls</h2>
+
+                    ${pearlsHtml || '<p style="font-size:12px;color:#71717a;margin:0;">No unresolved confusions or pinned pearls yet.</p>'}
+
+                  </div>
+
+
+
+                  <!-- Footer -->
+
+                  <div style="background:#fafafa;border-top:1px solid #e4e4e7;padding:12px 20px;font-size:11px;color:#71717a;text-align:center;">
+
+                    Generated automatically by MedOS via GitHub Actions &bull; Last data sync: ${esc(raw.savedAt ? raw.savedAt.slice(0, 16).replace('T', ' ') + ' UTC' : 'Unknown')}
+
+                  </div>
+
+                </div>
+
+              </div>`;
+
+
+
+            const textBody = `MedOS Daily Briefing (${todayPretty}): ${activeModules.length} active modules, ${weakTranses.length} focus transes, ${pendingDeadlines.length} pending deadlines, ${confusions.length} unresolved confusions.`;
+
+            const subject = `MedOS Briefing — ${todayPretty} (${pendingDeadlines.length} Deadlines · ${weakTranses.length} Focus)`;
+
+
+
+            const transporter = nodemailer.createTransport({
+
+              service: 'gmail',
+
+              auth: { user, pass }
+
+            });
+
+
+
+            await transporter.sendMail({
+
+              from: `MedOS Briefing <${user}>`,
+
+              to: user,
+
+              subject,
+
+              text: textBody,
+
+              html: htmlBody
+
+            });
+
+
+
+            console.log(`Daily briefing sent successfully to ${user}!`);
+
+          }
+
+
+
+          main().catch(err => {
+
+            console.error('Failed to send MedOS briefing:', err);
+
+            process.exit(1);
+
+          });
+
+          SCRIPT_EOF
+
+          node /tmp/medos-mailer/send.cjs
