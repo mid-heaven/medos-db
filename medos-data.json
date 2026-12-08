@@ -1,10 +1,10 @@
 {
   "schema": "medos-github-v1",
-  "savedAt": "2026-12-08T10:38:12.862Z",
+  "savedAt": "2026-12-08T10:38:33.563Z",
   "stats": {
     "subjects": 2,
     "modules": 2,
-    "transes": 4,
+    "transes": 5,
     "learnings": 0,
     "grades": 0,
     "calibrations": 0,
@@ -166,6 +166,38 @@
                   },
                   {
                     "id": "chk-3-1796726287463",
+                    "label": "Final Pre-Exam Polish",
+                    "done": false
+                  }
+                ],
+                "links": [],
+                "notes": []
+              },
+              {
+                "id": "tr-1796726308768-5g5h",
+                "title": "ENT 2: EAR DISCHARGE",
+                "examTag": "Shift 1",
+                "yield": "High",
+                "confidence": "Red",
+                "lastReviewed": "",
+                "checklist": [
+                  {
+                    "id": "chk-0-1796726308768",
+                    "label": "1st Pass (Read & Highlight)",
+                    "done": false
+                  },
+                  {
+                    "id": "chk-1-1796726308768",
+                    "label": "2nd Pass (Active Recall / Flashcards)",
+                    "done": false
+                  },
+                  {
+                    "id": "chk-2-1796726308768",
+                    "label": "Samplex / Practice Qs",
+                    "done": false
+                  },
+                  {
+                    "id": "chk-3-1796726308768",
                     "label": "Final Pre-Exam Polish",
                     "done": false
                   }
