@@ -1,10 +1,10 @@
 {
   "schema": "medos-github-v1",
-  "savedAt": "2026-12-08T07:03:52.998Z",
+  "savedAt": "2026-12-08T07:04:05.935Z",
   "stats": {
     "subjects": 1,
     "modules": 1,
-    "transes": 0,
+    "transes": 1,
     "learnings": 0,
     "grades": 0,
     "calibrations": 0,
@@ -30,7 +30,40 @@
             "name": "Caridiology",
             "examDate": "2027-01-20",
             "archived": false,
-            "transes": []
+            "transes": [
+              {
+                "id": "tr-1796713441037-2lid",
+                "title": "CYANOTIC HEART DISEASE",
+                "examTag": "Shift 1",
+                "yield": "High",
+                "confidence": "Red",
+                "lastReviewed": "",
+                "checklist": [
+                  {
+                    "id": "chk-0-1796713441037",
+                    "label": "1st Pass (Read & Highlight)",
+                    "done": false
+                  },
+                  {
+                    "id": "chk-1-1796713441037",
+                    "label": "2nd Pass (Active Recall / Flashcards)",
+                    "done": false
+                  },
+                  {
+                    "id": "chk-2-1796713441037",
+                    "label": "Samplex / Practice Qs",
+                    "done": false
+                  },
+                  {
+                    "id": "chk-3-1796713441037",
+                    "label": "Final Pre-Exam Polish",
+                    "done": false
+                  }
+                ],
+                "links": [],
+                "notes": []
+              }
+            ]
           }
         ]
       }
