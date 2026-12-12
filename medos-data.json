@@ -1,10 +1,10 @@
 {
   "schema": "medos-github-v1",
-  "savedAt": "2026-12-12T07:21:41.615Z",
+  "savedAt": "2026-12-12T07:21:48.182Z",
   "stats": {
     "subjects": 8,
     "modules": 7,
-    "transes": 32,
+    "transes": 34,
     "learnings": 0,
     "grades": 0,
     "calibrations": 0,
@@ -1143,7 +1143,72 @@
             "name": "Module 1",
             "examDate": "2027-01-22",
             "archived": false,
-            "transes": []
+            "transes": [
+              {
+                "id": "tr-1797060103063-sh4n",
+                "title": "Introduction of Medical Jurisprudence, Medical Education System in the Philippines, Professional Regulatory Board of Medicine",
+                "examTag": "Shift 1",
+                "yield": "High",
+                "confidence": "Red",
+                "lastReviewed": "",
+                "checklist": [
+                  {
+                    "id": "chk-0-1797060103063",
+                    "label": "1st Pass (Read & Highlight)",
+                    "done": false
+                  },
+                  {
+                    "id": "chk-1-1797060103063",
+                    "label": "2nd Pass (Active Recall / Flashcards)",
+                    "done": false
+                  },
+                  {
+                    "id": "chk-2-1797060103063",
+                    "label": "Samplex / Practice Qs",
+                    "done": false
+                  },
+                  {
+                    "id": "chk-3-1797060103063",
+                    "label": "Final Pre-Exam Polish",
+                    "done": false
+                  }
+                ],
+                "links": [],
+                "notes": []
+              },
+              {
+                "id": "tr-1797060107822-q1gl",
+                "title": "Regulation of Medical Profession, Licensure and Registration of Physicians, Practice of Medicine",
+                "examTag": "Shift 1",
+                "yield": "High",
+                "confidence": "Red",
+                "lastReviewed": "",
+                "checklist": [
+                  {
+                    "id": "chk-0-1797060107822",
+                    "label": "1st Pass (Read & Highlight)",
+                    "done": false
+                  },
+                  {
+                    "id": "chk-1-1797060107822",
+                    "label": "2nd Pass (Active Recall / Flashcards)",
+                    "done": false
+                  },
+                  {
+                    "id": "chk-2-1797060107822",
+                    "label": "Samplex / Practice Qs",
+                    "done": false
+                  },
+                  {
+                    "id": "chk-3-1797060107822",
+                    "label": "Final Pre-Exam Polish",
+                    "done": false
+                  }
+                ],
+                "links": [],
+                "notes": []
+              }
+            ]
           }
         ]
       }
