@@ -1,8 +1,8 @@
 {
   "schema": "medos-github-v1",
-  "savedAt": "2026-12-12T07:21:03.631Z",
+  "savedAt": "2026-12-12T07:21:24.329Z",
   "stats": {
-    "subjects": 7,
+    "subjects": 8,
     "modules": 6,
     "transes": 32,
     "learnings": 0,
@@ -1133,6 +1133,11 @@
             ]
           }
         ]
+      },
+      {
+        "id": "ss-1797060078948",
+        "name": "Medical Jurisprudence",
+        "modules": []
       }
     ],
     "learnings": [],
