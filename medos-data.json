@@ -1,9 +1,9 @@
 {
   "schema": "medos-github-v1",
-  "savedAt": "2026-12-12T07:19:41.653Z",
+  "savedAt": "2026-12-12T07:20:20.241Z",
   "stats": {
-    "subjects": 6,
-    "modules": 5,
+    "subjects": 7,
+    "modules": 6,
     "transes": 25,
     "learnings": 0,
     "grades": 0,
@@ -893,6 +893,19 @@
                 "notes": []
               }
             ]
+          }
+        ]
+      },
+      {
+        "id": "ss-1797060010950",
+        "name": "Surgery",
+        "modules": [
+          {
+            "id": "mod-1797060018558",
+            "name": "Cardiology",
+            "examDate": "2027-01-21",
+            "archived": false,
+            "transes": []
           }
         ]
       }
