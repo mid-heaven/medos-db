@@ -1,9 +1,9 @@
 {
   "schema": "medos-github-v1",
-  "savedAt": "2026-12-12T07:18:34.504Z",
+  "savedAt": "2026-12-12T07:19:03.364Z",
   "stats": {
     "subjects": 6,
-    "modules": 4,
+    "modules": 5,
     "transes": 22,
     "learnings": 0,
     "grades": 0,
@@ -789,7 +789,15 @@
       {
         "id": "ss-1797059679636",
         "name": "Radiology",
-        "modules": []
+        "modules": [
+          {
+            "id": "mod-1797059938470",
+            "name": "Cardiology",
+            "examDate": "2027-01-19",
+            "archived": false,
+            "transes": []
+          }
+        ]
       }
     ],
     "learnings": [],
