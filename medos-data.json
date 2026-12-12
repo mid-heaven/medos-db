@@ -1,10 +1,10 @@
 {
   "schema": "medos-github-v1",
-  "savedAt": "2026-12-12T07:21:48.182Z",
+  "savedAt": "2026-12-12T07:21:52.833Z",
   "stats": {
     "subjects": 8,
     "modules": 7,
-    "transes": 34,
+    "transes": 35,
     "learnings": 0,
     "grades": 0,
     "calibrations": 0,
@@ -1201,6 +1201,38 @@
                   },
                   {
                     "id": "chk-3-1797060107822",
+                    "label": "Final Pre-Exam Polish",
+                    "done": false
+                  }
+                ],
+                "links": [],
+                "notes": []
+              },
+              {
+                "id": "tr-1797060112098-xo7c",
+                "title": "Rights of Physicians",
+                "examTag": "Shift 1",
+                "yield": "High",
+                "confidence": "Red",
+                "lastReviewed": "",
+                "checklist": [
+                  {
+                    "id": "chk-0-1797060112098",
+                    "label": "1st Pass (Read & Highlight)",
+                    "done": false
+                  },
+                  {
+                    "id": "chk-1-1797060112098",
+                    "label": "2nd Pass (Active Recall / Flashcards)",
+                    "done": false
+                  },
+                  {
+                    "id": "chk-2-1797060112098",
+                    "label": "Samplex / Practice Qs",
+                    "done": false
+                  },
+                  {
+                    "id": "chk-3-1797060112098",
                     "label": "Final Pre-Exam Polish",
                     "done": false
                   }
