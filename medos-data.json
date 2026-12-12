@@ -1,9 +1,9 @@
 {
   "schema": "medos-github-v1",
-  "savedAt": "2026-12-12T07:17:34.024Z",
+  "savedAt": "2026-12-12T07:18:12.006Z",
   "stats": {
     "subjects": 6,
-    "modules": 3,
+    "modules": 4,
     "transes": 16,
     "learnings": 0,
     "grades": 0,
@@ -578,7 +578,15 @@
       {
         "id": "ss-1797059650551",
         "name": "OB-GYNE",
-        "modules": []
+        "modules": [
+          {
+            "id": "mod-1797059886648",
+            "name": "Module 1",
+            "examDate": "2027-01-19",
+            "archived": false,
+            "transes": []
+          }
+        ]
       },
       {
         "id": "ss-1797059671941",
