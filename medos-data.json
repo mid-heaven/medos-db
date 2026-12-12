@@ -1,8 +1,8 @@
 {
   "schema": "medos-github-v1",
-  "savedAt": "2026-12-12T07:13:55.726Z",
+  "savedAt": "2026-12-12T07:14:15.600Z",
   "stats": {
-    "subjects": 3,
+    "subjects": 4,
     "modules": 2,
     "transes": 5,
     "learnings": 0,
@@ -212,6 +212,11 @@
       {
         "id": "ss-1797059631020",
         "name": "Internal Medicine",
+        "modules": []
+      },
+      {
+        "id": "ss-1797059650551",
+        "name": "OB-GYNE",
         "modules": []
       }
     ],
