@@ -1,8 +1,8 @@
 {
   "schema": "medos-github-v1",
-  "savedAt": "2026-12-12T07:14:36.599Z",
+  "savedAt": "2026-12-12T07:14:44.445Z",
   "stats": {
-    "subjects": 5,
+    "subjects": 6,
     "modules": 2,
     "transes": 5,
     "learnings": 0,
@@ -222,6 +222,11 @@
       {
         "id": "ss-1797059671941",
         "name": "Clinical Pharmocology",
+        "modules": []
+      },
+      {
+        "id": "ss-1797059679636",
+        "name": "Radiology",
         "modules": []
       }
     ],
