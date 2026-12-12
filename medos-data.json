@@ -1,10 +1,10 @@
 {
   "schema": "medos-github-v1",
-  "savedAt": "2026-12-12T07:19:03.364Z",
+  "savedAt": "2026-12-12T07:19:19.943Z",
   "stats": {
     "subjects": 6,
     "modules": 5,
-    "transes": 22,
+    "transes": 24,
     "learnings": 0,
     "grades": 0,
     "calibrations": 0,
@@ -795,7 +795,72 @@
             "name": "Cardiology",
             "examDate": "2027-01-19",
             "archived": false,
-            "transes": []
+            "transes": [
+              {
+                "id": "tr-1797059951308-fi4p",
+                "title": "Diagnostic Imaging for Cardiology: Pedia",
+                "examTag": "Shift 1",
+                "yield": "High",
+                "confidence": "Red",
+                "lastReviewed": "",
+                "checklist": [
+                  {
+                    "id": "chk-0-1797059951308",
+                    "label": "1st Pass (Read & Highlight)",
+                    "done": false
+                  },
+                  {
+                    "id": "chk-1-1797059951308",
+                    "label": "2nd Pass (Active Recall / Flashcards)",
+                    "done": false
+                  },
+                  {
+                    "id": "chk-2-1797059951308",
+                    "label": "Samplex / Practice Qs",
+                    "done": false
+                  },
+                  {
+                    "id": "chk-3-1797059951308",
+                    "label": "Final Pre-Exam Polish",
+                    "done": false
+                  }
+                ],
+                "links": [],
+                "notes": []
+              },
+              {
+                "id": "tr-1797059955102-qwb7",
+                "title": "Diagnostic Imaging for Cardiology: Adult",
+                "examTag": "Shift 1",
+                "yield": "High",
+                "confidence": "Red",
+                "lastReviewed": "",
+                "checklist": [
+                  {
+                    "id": "chk-0-1797059955102",
+                    "label": "1st Pass (Read & Highlight)",
+                    "done": false
+                  },
+                  {
+                    "id": "chk-1-1797059955102",
+                    "label": "2nd Pass (Active Recall / Flashcards)",
+                    "done": false
+                  },
+                  {
+                    "id": "chk-2-1797059955102",
+                    "label": "Samplex / Practice Qs",
+                    "done": false
+                  },
+                  {
+                    "id": "chk-3-1797059955102",
+                    "label": "Final Pre-Exam Polish",
+                    "done": false
+                  }
+                ],
+                "links": [],
+                "notes": []
+              }
+            ]
           }
         ]
       }
