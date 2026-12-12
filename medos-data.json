@@ -1,10 +1,10 @@
 {
   "schema": "medos-github-v1",
-  "savedAt": "2026-12-12T07:18:12.006Z",
+  "savedAt": "2026-12-12T07:18:31.255Z",
   "stats": {
     "subjects": 6,
     "modules": 4,
-    "transes": 16,
+    "transes": 22,
     "learnings": 0,
     "grades": 0,
     "calibrations": 0,
@@ -584,7 +584,200 @@
             "name": "Module 1",
             "examDate": "2027-01-19",
             "archived": false,
-            "transes": []
+            "transes": [
+              {
+                "id": "tr-1797059892566-jmwx",
+                "title": "Gynecologic Evaluation of a Woman",
+                "examTag": "Shift 1",
+                "yield": "High",
+                "confidence": "Red",
+                "lastReviewed": "",
+                "checklist": [
+                  {
+                    "id": "chk-0-1797059892566",
+                    "label": "1st Pass (Read & Highlight)",
+                    "done": false
+                  },
+                  {
+                    "id": "chk-1-1797059892566",
+                    "label": "2nd Pass (Active Recall / Flashcards)",
+                    "done": false
+                  },
+                  {
+                    "id": "chk-2-1797059892566",
+                    "label": "Samplex / Practice Qs",
+                    "done": false
+                  },
+                  {
+                    "id": "chk-3-1797059892566",
+                    "label": "Final Pre-Exam Polish",
+                    "done": false
+                  }
+                ],
+                "links": [],
+                "notes": []
+              },
+              {
+                "id": "tr-1797059896058-2tod",
+                "title": "Office Gynecology",
+                "examTag": "Shift 1",
+                "yield": "High",
+                "confidence": "Red",
+                "lastReviewed": "",
+                "checklist": [
+                  {
+                    "id": "chk-0-1797059896058",
+                    "label": "1st Pass (Read & Highlight)",
+                    "done": false
+                  },
+                  {
+                    "id": "chk-1-1797059896058",
+                    "label": "2nd Pass (Active Recall / Flashcards)",
+                    "done": false
+                  },
+                  {
+                    "id": "chk-2-1797059896058",
+                    "label": "Samplex / Practice Qs",
+                    "done": false
+                  },
+                  {
+                    "id": "chk-3-1797059896058",
+                    "label": "Final Pre-Exam Polish",
+                    "done": false
+                  }
+                ],
+                "links": [],
+                "notes": []
+              },
+              {
+                "id": "tr-1797059899054-p7sr",
+                "title": "Genital Tract Infection",
+                "examTag": "Shift 1",
+                "yield": "High",
+                "confidence": "Red",
+                "lastReviewed": "",
+                "checklist": [
+                  {
+                    "id": "chk-0-1797059899054",
+                    "label": "1st Pass (Read & Highlight)",
+                    "done": false
+                  },
+                  {
+                    "id": "chk-1-1797059899054",
+                    "label": "2nd Pass (Active Recall / Flashcards)",
+                    "done": false
+                  },
+                  {
+                    "id": "chk-2-1797059899054",
+                    "label": "Samplex / Practice Qs",
+                    "done": false
+                  },
+                  {
+                    "id": "chk-3-1797059899054",
+                    "label": "Final Pre-Exam Polish",
+                    "done": false
+                  }
+                ],
+                "links": [],
+                "notes": []
+              },
+              {
+                "id": "tr-1797059902274-xtet",
+                "title": "Congenital Anomalies of the Female Reproductive Tract",
+                "examTag": "Shift 1",
+                "yield": "High",
+                "confidence": "Red",
+                "lastReviewed": "",
+                "checklist": [
+                  {
+                    "id": "chk-0-1797059902274",
+                    "label": "1st Pass (Read & Highlight)",
+                    "done": false
+                  },
+                  {
+                    "id": "chk-1-1797059902274",
+                    "label": "2nd Pass (Active Recall / Flashcards)",
+                    "done": false
+                  },
+                  {
+                    "id": "chk-2-1797059902274",
+                    "label": "Samplex / Practice Qs",
+                    "done": false
+                  },
+                  {
+                    "id": "chk-3-1797059902274",
+                    "label": "Final Pre-Exam Polish",
+                    "done": false
+                  }
+                ],
+                "links": [],
+                "notes": []
+              },
+              {
+                "id": "tr-1797059905589-4ewz",
+                "title": "Pediatric Gynecology",
+                "examTag": "Shift 1",
+                "yield": "High",
+                "confidence": "Red",
+                "lastReviewed": "",
+                "checklist": [
+                  {
+                    "id": "chk-0-1797059905589",
+                    "label": "1st Pass (Read & Highlight)",
+                    "done": false
+                  },
+                  {
+                    "id": "chk-1-1797059905589",
+                    "label": "2nd Pass (Active Recall / Flashcards)",
+                    "done": false
+                  },
+                  {
+                    "id": "chk-2-1797059905589",
+                    "label": "Samplex / Practice Qs",
+                    "done": false
+                  },
+                  {
+                    "id": "chk-3-1797059905589",
+                    "label": "Final Pre-Exam Polish",
+                    "done": false
+                  }
+                ],
+                "links": [],
+                "notes": []
+              },
+              {
+                "id": "tr-1797059909638-0puy",
+                "title": "Perioperative Care",
+                "examTag": "Shift 1",
+                "yield": "High",
+                "confidence": "Red",
+                "lastReviewed": "",
+                "checklist": [
+                  {
+                    "id": "chk-0-1797059909638",
+                    "label": "1st Pass (Read & Highlight)",
+                    "done": false
+                  },
+                  {
+                    "id": "chk-1-1797059909638",
+                    "label": "2nd Pass (Active Recall / Flashcards)",
+                    "done": false
+                  },
+                  {
+                    "id": "chk-2-1797059909638",
+                    "label": "Samplex / Practice Qs",
+                    "done": false
+                  },
+                  {
+                    "id": "chk-3-1797059909638",
+                    "label": "Final Pre-Exam Polish",
+                    "done": false
+                  }
+                ],
+                "links": [],
+                "notes": []
+              }
+            ]
           }
         ]
       },
