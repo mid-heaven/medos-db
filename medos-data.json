@@ -1,8 +1,8 @@
 {
   "schema": "medos-github-v1",
-  "savedAt": "2026-12-12T07:14:15.600Z",
+  "savedAt": "2026-12-12T07:14:36.599Z",
   "stats": {
-    "subjects": 4,
+    "subjects": 5,
     "modules": 2,
     "transes": 5,
     "learnings": 0,
@@ -217,6 +217,11 @@
       {
         "id": "ss-1797059650551",
         "name": "OB-GYNE",
+        "modules": []
+      },
+      {
+        "id": "ss-1797059671941",
+        "name": "Clinical Pharmocology",
         "modules": []
       }
     ],
