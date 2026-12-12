@@ -1,6 +1,6 @@
 {
   "schema": "medos-github-v1",
-  "savedAt": "2026-12-12T07:22:43.902Z",
+  "savedAt": "2026-12-12T07:25:04.531Z",
   "stats": {
     "subjects": 9,
     "modules": 8,
@@ -12,7 +12,7 @@
     "procedures": 0,
     "attendance": 0,
     "makeups": 0,
-    "deadlines": 0
+    "deadlines": 1
   },
   "data": {
     "shiftStatus": "PRE",
@@ -1362,7 +1362,21 @@
     "procedures": [],
     "attendanceRecords": [],
     "makeupDuties": [],
-    "deadlines": [],
+    "deadlines": [
+      {
+        "id": "dl-1797060299455",
+        "title": "WW 1 - PATIENT ASSIGNMENT",
+        "date": "2026-12-15",
+        "time": "09:30",
+        "category": "OSCE",
+        "priority": "High",
+        "subject": "",
+        "description": "",
+        "link": "",
+        "status": "To Do",
+        "done": false
+      }
+    ],
     "heatmap": {
       "2026-12-08": 0,
       "2026-12-07": 0,
