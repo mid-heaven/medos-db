@@ -1,10 +1,10 @@
 {
   "schema": "medos-github-v1",
-  "savedAt": "2026-12-12T07:19:19.943Z",
+  "savedAt": "2026-12-12T07:19:41.653Z",
   "stats": {
     "subjects": 6,
     "modules": 5,
-    "transes": 24,
+    "transes": 25,
     "learnings": 0,
     "grades": 0,
     "calibrations": 0,
@@ -198,6 +198,38 @@
                   },
                   {
                     "id": "chk-3-1796726308768",
+                    "label": "Final Pre-Exam Polish",
+                    "done": false
+                  }
+                ],
+                "links": [],
+                "notes": []
+              },
+              {
+                "id": "tr-1797059976755-dx30",
+                "title": "ENT 1: Vertigo/Dizziness",
+                "examTag": "Shift 1",
+                "yield": "High",
+                "confidence": "Red",
+                "lastReviewed": "",
+                "checklist": [
+                  {
+                    "id": "chk-0-1797059976755",
+                    "label": "1st Pass (Read & Highlight)",
+                    "done": false
+                  },
+                  {
+                    "id": "chk-1-1797059976755",
+                    "label": "2nd Pass (Active Recall / Flashcards)",
+                    "done": false
+                  },
+                  {
+                    "id": "chk-2-1797059976755",
+                    "label": "Samplex / Practice Qs",
+                    "done": false
+                  },
+                  {
+                    "id": "chk-3-1797059976755",
                     "label": "Final Pre-Exam Polish",
                     "done": false
                   }
