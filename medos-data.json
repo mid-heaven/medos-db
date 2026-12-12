@@ -1,10 +1,10 @@
 {
   "schema": "medos-github-v1",
-  "savedAt": "2026-12-12T07:22:27.949Z",
+  "savedAt": "2026-12-12T07:22:36.204Z",
   "stats": {
     "subjects": 9,
     "modules": 8,
-    "transes": 37,
+    "transes": 38,
     "learnings": 0,
     "grades": 0,
     "calibrations": 0,
@@ -1311,6 +1311,38 @@
                   },
                   {
                     "id": "chk-3-1797060147590",
+                    "label": "Final Pre-Exam Polish",
+                    "done": false
+                  }
+                ],
+                "links": [],
+                "notes": []
+              },
+              {
+                "id": "tr-1797060151468-48ks",
+                "title": "Professionalism",
+                "examTag": "Shift 1",
+                "yield": "High",
+                "confidence": "Red",
+                "lastReviewed": "",
+                "checklist": [
+                  {
+                    "id": "chk-0-1797060151468",
+                    "label": "1st Pass (Read & Highlight)",
+                    "done": false
+                  },
+                  {
+                    "id": "chk-1-1797060151468",
+                    "label": "2nd Pass (Active Recall / Flashcards)",
+                    "done": false
+                  },
+                  {
+                    "id": "chk-2-1797060151468",
+                    "label": "Samplex / Practice Qs",
+                    "done": false
+                  },
+                  {
+                    "id": "chk-3-1797060151468",
                     "label": "Final Pre-Exam Polish",
                     "done": false
                   }
