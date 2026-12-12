@@ -1,9 +1,9 @@
 {
   "schema": "medos-github-v1",
-  "savedAt": "2026-12-12T07:22:06.489Z",
+  "savedAt": "2026-12-12T07:22:18.694Z",
   "stats": {
     "subjects": 9,
-    "modules": 7,
+    "modules": 8,
     "transes": 35,
     "learnings": 0,
     "grades": 0,
@@ -1247,7 +1247,15 @@
       {
         "id": "ss-1797060121715",
         "name": "Bioethics",
-        "modules": []
+        "modules": [
+          {
+            "id": "mod-1797060133892",
+            "name": "Module 1",
+            "examDate": "2027-01-22",
+            "archived": false,
+            "transes": []
+          }
+        ]
       }
     ],
     "learnings": [],
